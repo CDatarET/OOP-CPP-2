@@ -1,4 +1,6 @@
 #include <iostream>
+#include <ctime>
+
 using namespace std;
 
 class BankAccount{
@@ -9,6 +11,10 @@ class BankAccount{
     public:
         void withdraw();
         void deposit();
+        BankAccount(){
+            accountNo = time(nullptr);
+            cout << "Successfully opened account #" << accountNo << "\n";
+        }
 };
 
 void BankAccount::withdraw(){
@@ -24,6 +30,16 @@ void BankAccount::withdraw(){
     }
 }
 
-int main(){
+void BankAccount::deposit(){
+    cout << "Enter how much do you want to deposit: ";
+    double amount;
+    cin >> amount;
+    balance += amount;
+    cout << "Current balance: " << balance << "\n";
+}
 
+int main(){
+    BankAccount acc;
+    acc.deposit();
+    acc.withdraw();
 }
